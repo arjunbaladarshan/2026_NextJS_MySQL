@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+GET ALL Steps
 
-## Getting Started
+Step 01: Install new project using “npx create-next-app@latest”
 
-First, run the development server:
+Step 02: cd to new project
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Step 03: open project in visual studio code using “code .”
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Step 04: install dependencies using “npm i mysql2”
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Step 05: Boot server using “npm run dev”
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Step 06: create page.tsx inside /app/users directory
 
-## Learn More
+Step 07: import mysql from “mysql2/promise”
+import mysql from "mysql2/promise";
 
-To learn more about Next.js, take a look at the following resources:
+Step 08: create connection
+const connection = await mysql.createConnection({
+host: "localhost",
+user: "root",
+password: "",
+database: "address_book",
+});
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Step 09: Fire query
+const [result] = await connection.query("select \* from users");
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Step 10: convert results to array
+const data = result as [];
 
-## Deploy on Vercel
+Step 11: render data to screen
+<ul>
+{data.map((u: any) => {
+return <li>{u.username}</li>;
+})}
+</ul>
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Get By ID Steps
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Step 01: Create page.tsx inside /app/users/[id] folder
+
+Step 02: import mysql from “mysql2/promise”
+
+Step 03: create a connection
+
+Step 04: get id from parameter
+UserDetail({ params }: { params: Promise<{ id: number }> })
+
+const { id } = await params;
+
+Step 05: fire query
+const [result] = await connection.query("select \* from users where id=" + id);
+
+Step 06: convert to array
+
+Step 07: render data on page
